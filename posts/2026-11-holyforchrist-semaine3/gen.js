@@ -80,6 +80,12 @@ ${['Santé','Travail','Famille','Paix','Examens','Pardon','Mariage','Force'].map
 <div style="position:absolute;top:964px;left:50%;transform:translateX(-50%);background:#18cfec;border-radius:60px;padding:16px 46px;font-weight:700;font-size:46px;color:#121212;white-space:nowrap">#maprierechallenge</div>
 <div style="position:absolute;top:1080px;left:0;right:0;text-align:center;font-weight:300;font-size:32px;color:#a8a5a0">Pas besoin de longues phrases. Dieu comprend.</div>`),
 
+
+// Verset seul — Ésaïe 49:15 (demande de Ben 17 nov)
+es4915: () => page(`<div class="mid" style="padding:0 80px 60px">
+<div style="font-weight:800;font-size:64px;line-height:1.14;letter-spacing:-2.5px;color:#d6d3ce">«&nbsp;Une femme oublie‑t‑elle<br>l'enfant qu'elle nourrit&nbsp;?<br>Cesse‑t‑elle d'aimer<br>l'enfant qu'elle a conçu&nbsp;?<br>Et même si les mères<br>oubliaient leurs enfants,<br>je ne t'<em style="font-size:80px;letter-spacing:0">oublierai</em> pas&nbsp;!&nbsp;»</div>
+<div class="ref" style="margin-top:56px">ÉSAÏE 49 : 15</div></div>`),
+
 // VEN — Conversation avec Dieu (style jeu12)
 ven20: () => { const me=t=>`<div style="align-self:flex-end;width:704px;background:#2c2c30;border-radius:28px 28px 8px 28px;padding:26px 32px;font-size:35px;line-height:1.3;color:#e2dfda">${t}</div>`;
  const god=t=>`<div style="align-self:flex-start;max-width:704px;background:#0ea5d9;border-radius:28px 28px 28px 8px;padding:26px 32px;font-size:35px;line-height:1.3;color:#fff">${t}</div>`;
