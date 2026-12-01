@@ -36,13 +36,13 @@ g+=`<circle cx="${cx}" cy="148" r="90" fill="#ffd36b" opacity=".12"/><polygon po
 [[380,560,90,70,'#0ea5d9','#ffd36b'],[640,570,80,60,'#e3a51c','#ebe7df'],[720,590,60,40,'#ebe7df','#0ea5d9']].forEach(([x,y,w,h,c,rb])=>{g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}"/><rect x="${x+w/2-5}" y="${y}" width="10" height="${h}" fill="${rb}"/><rect x="${x}" y="${y+h/2-5}" width="${w}" height="10" fill="${rb}"/>`;});
 // snow dots
 for(let k=0;k<70;k++){g+=`<circle cx="${r()*1080}" cy="${r()*650}" r="${1+r()*2.5}" fill="#fff" opacity="${.15+r()*.35}"/>`;}
-return `<svg style="position:absolute;left:0;top:60px" width="1080" height="650">${g}</svg>`;}
+return `<svg style="position:absolute;left:0;top:10px" width="1080" height="650">${g}</svg>`;}
 const P = {
 noel25: () => page(`${tree()}
-<div style="position:absolute;top:740px;left:0;right:0;text-align:center"><em style="font-size:120px;color:#e3a51c;line-height:1">Joyeux Noël</em></div>
-<div style="position:absolute;top:885px;left:120px;right:120px;text-align:center;font-weight:400;font-size:33px;line-height:1.4;color:#a09d98">à tous ceux qui le fêtent.</div>
-<div style="position:absolute;top:960px;left:110px;right:110px;text-align:center;font-weight:800;font-size:46px;line-height:1.12;letter-spacing:-1.5px;color:#d6d3ce">Que tu le fêtes ou non, souviens-toi :<br>Il est venu sur la terre<br>pour une seule raison, <em style="font-size:58px">te sauver</em>.</div>
-<div class="ref" style="position:absolute;top:1150px;left:0;right:0;text-align:center;font-size:22px">LUC 2 : 11</div>`),
+<div style="position:absolute;top:665px;left:0;right:0;text-align:center"><em style="font-size:120px;color:#e3a51c;line-height:1">Joyeux Noël</em></div>
+<div style="position:absolute;top:800px;left:120px;right:120px;text-align:center;font-weight:400;font-size:33px;line-height:1.4;color:#a09d98">à tous ceux qui le fêtent.</div>
+<div style="position:absolute;top:868px;left:110px;right:110px;text-align:center;font-weight:800;font-size:46px;line-height:1.12;letter-spacing:-1.5px;color:#d6d3ce">Que tu le fêtes ou non, souviens-toi :<br>Il est venu sur la terre<br>pour une seule raison, <em style="font-size:58px">te sauver</em>.</div>
+<div style="position:absolute;top:1060px;left:120px;right:120px;text-align:center;font-weight:400;font-size:30px;line-height:1.35;color:#a09d98">« Car Dieu a tant aimé le monde<br>qu'il a donné son Fils unique. »</div><div class="ref" style="position:absolute;top:1155px;left:0;right:0;text-align:center;font-size:22px">JEAN 3 : 16</div>`),
 };
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
  const only = process.argv[2] ? process.argv[2].split(',') : Object.keys(P);
