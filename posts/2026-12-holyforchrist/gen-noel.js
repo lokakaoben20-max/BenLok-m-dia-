@@ -19,10 +19,10 @@ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*230+(j%2)*115-60+(r()-.
 n+=`<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${o}"><rect width="${w}" height="${h}" rx="6" fill="#e8e4dc"/><text x="16" y="44" font-family="Instrument Serif" font-style="italic" font-size="24" fill="#1a1a1a">${t}</text><path d="M16 74H${w-24}M16 98H${w-50}" stroke="#1a1a1a" stroke-opacity=".35" stroke-width="2"/></g>`;}
 return `<svg style="position:absolute;left:0;top:0" width="${W}" height="${H}"><defs><radialGradient id="v" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#141414" stop-opacity=".97"/><stop offset=".55" stop-color="#141414" stop-opacity=".75"/><stop offset="1" stop-color="#141414" stop-opacity=".2"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#141414"/>${n}<rect width="${W}" height="${H}" fill="url(#v)"/></svg>`;}
 
-const sap='data:image/png;base64,'+fs.readFileSync('/tmp/md/dec/up/sapin.png').toString('base64');
+const sap='data:image/png;base64,'+fs.readFileSync('sapin-bleu.png').toString('base64');
 const P = {
-noel25: () => page(`<div style="position:absolute;left:-200px;top:300px;width:700px;height:800px;background:radial-gradient(ellipse at center,#e3a51c26 0,#14141400 65%)"></div>
-<img src="${sap}" style="position:absolute;left:-470px;top:-10px;height:1370px">
+noel25: () => page(`<div style="position:absolute;left:-200px;top:300px;width:700px;height:800px;background:radial-gradient(ellipse at center,#18cfec1f 0,#14141400 65%)"></div>
+<img src="${sap}" style="position:absolute;left:-400px;top:40px;height:1270px">
 <div style="position:absolute;left:560px;right:70px;top:250px">
 <em style="display:block;font-size:128px;line-height:.95;color:#e3a51c">Joyeux<br>Noël</em>
 <div style="margin-top:26px;font-weight:400;font-size:32px;color:#a09d98">à tous ceux qui le fêtent.</div>
