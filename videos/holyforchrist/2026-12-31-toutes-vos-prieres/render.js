@@ -1,15 +1,17 @@
 // « Toutes vos prières de 2026 » — Holyforchrist, 31 déc. 1080x1920, 30 fps.
 const { chromium } = require('playwright'); const fs = require('fs');
-const OUT = process.argv[2] || 'frames'; const FPS = 30, DUR = 60;
+const OUT = process.argv[2] || 'frames'; const FPS = 30, DUR = 67;
 const dot = 'data:image/png;base64,' + fs.readFileSync('/mnt/project-files/page-chretienne/identite/bulle-bleue.png').toString('base64');
 
 // Example content (to replace with real comments from Ben's screenshots)
-const NOTES = ["Guérison", "Maman", "Un emploi", "La paix", "Mes examens", "Ma famille", "Mon pays", "Amen", "Mon mariage",
-  "Merci Seigneur", "Mon fils", "Ma santé", "Un toit", "Pardon", "Ruth", "Ma foi", "Joseph", "Un enfant"];
+const NOTES = ["Pour ma maman", "Guérison", "Réussir mon examen", "Santé, paix, travail", "Mon fils Israël", "Avenir",
+  "Sagesse", "Un enfant", "Famille et finances", "Seigneur, fais grâce", "Souviens-Toi de lui", "Merci pour mon travail",
+  "Délivrance", "Joanelle, Divin, Prince", "Wesley", "Trésor", "Merci Seigneur", "Amen"];
 const TEMOIGNAGES = [
-  ["J'ai prié pour un travail toute l'année. En octobre, j'ai signé.", "Marie"],
-  ["Ma mère est sortie de l'hôpital. Dieu est fidèle.", "David"],
-  ["J'avais peur de l'avenir. Aujourd'hui, j'ai la paix.", "Grace"],
+  ["En janvier, on soupçonnait un cancer. Le jour des résultats, tout était négatif. J'ai pleuré de joie au laboratoire.", "Claudine"],
+  ["On a beaucoup galéré financièrement à cause de mon traitement, mais Dieu a pourvu.", "Ravaka"],
+  ["Merci Seigneur pour le travail que Tu me donnes.", "Guy-Noël"],
+  ["Ce n'est pas une prière, c'est une reconnaissance à Dieu pour ce qu'Il a accompli pour moi et ma famille.", "Élisée"],
 ];
 
 const html = `<!doctype html><html><head>
@@ -22,11 +24,11 @@ em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:#0ea5d
 .lab{font-weight:800;font-size:30px;letter-spacing:5px;color:#8a8782;text-transform:uppercase}
 .ref{font-family:'JetBrains Mono';font-size:28px;letter-spacing:6px;color:#7d7a75}
 .note{position:absolute;width:250px;height:190px;background:#e8e4dc;border-radius:8px;color:#1a1a1a;padding:30px 22px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.note .w{font-family:'Instrument Serif';font-style:italic;font-size:44px;line-height:1.05}
+.note .w{font-family:'Instrument Serif';font-style:italic;font-size:38px;line-height:1.05}
 .note .pin{position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#0ea5d9;box-shadow:0 4px 8px rgba(0,0,0,.5)}
 .note .ln{position:absolute;left:22px;right:40px;height:2px;background:rgba(26,26,26,.3)}
 .card{position:absolute;left:110px;right:110px;top:640px;background:#1d1d1d;border:1px solid #2c2c2c;border-radius:22px;padding:70px 64px 60px}
-.card .q{font-family:'Instrument Serif';font-style:italic;font-size:64px;line-height:1.15;color:#ecebe8}
+.card .q{font-family:'Instrument Serif';font-style:italic;font-size:56px;line-height:1.15;color:#ecebe8}
 .card .who{font-family:'JetBrains Mono';font-size:28px;letter-spacing:4px;color:#0ea5d9;margin-top:40px}
 .ex{position:absolute;top:24px;right:28px;font-family:'JetBrains Mono';font-size:20px;letter-spacing:3px;color:#e3a51c}
 .sig{position:absolute;bottom:120px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'JetBrains Mono';font-size:22px;color:#bdbab5}.sig b{color:#fff}
@@ -58,15 +60,15 @@ function frame(t){
   const o1=fade(t,0.3,6.2,.8), o1b=fade(t,1.8,6.2,.8);
   if(o1>0)h+='<div class="l" style="top:760px;opacity:'+o1+'"><div class="big">En 2026,</div></div><div class="l" style="top:870px;opacity:'+o1b+'"><div class="big">vous avez <em>prié</em>.</div><div class="en">In 2026, you prayed.</div></div>';
   const oL=fade(t,6.6,27.6,.8);
-  if(oL>0)h+='<div class="l" style="top:200px;opacity:'+oL+'"><div class="lab">Le Mur des Prières · 2026</div></div><div class="l" style="top:1560px;opacity:'+fade(t,20,27.6,.8)+'"><div class="big" style="font-size:60px">Chaque mot, <em>Il l\\'a entendu.</em></div><div class="en">Every word, He heard.</div></div>';
+  if(oL>0)h+='<div class="l" style="top:200px;opacity:'+oL+'"><div class="lab">Le Mur des Prières · 2026</div></div><div class="l" style="top:1560px;opacity:'+fade(t,20,27.6,.8)+'"><div class="big" style="font-size:60px">Et des centaines d\\'« <em>Amen</em> ».</div><div class="en">And hundreds of “Amen”.</div></div>';
   const o2=fade(t,28.2,32.4,.7);
   if(o2>0)h+='<div class="l" style="top:820px;opacity:'+o2+'"><div class="big">Et Dieu a <em>répondu</em>.</div><div class="en">And God answered.</div></div>';
-  TEM.forEach(([q,who],i)=>{const a=32.6+i*5.6,o=fade(t,a,a+5.6,.6);if(o>0)
-    h+='<div class="l" style="top:420px;opacity:'+o+'"><div class="lab">Vos témoignages</div></div><div class="card" style="opacity:'+o+';transform:translateY('+((1-ease((t-a)/.6))*30)+'px)"><div class="ex">EXEMPLE</div><div class="q">« '+q+' »</div><div class="who">— '+who.toUpperCase()+'</div></div>';});
-  const o3=fade(t,49.6,61,.8);
+  TEM.forEach(([q,who],i)=>{const a=32.6+i*6,o=fade(t,a,a+6,.6);if(o>0)
+    h+='<div class="l" style="top:420px;opacity:'+o+'"><div class="lab">Vos témoignages</div></div><div class="card" style="opacity:'+o+';transform:translateY('+((1-ease((t-a)/.6))*30)+'px)"><div class="q">« '+q+' »</div><div class="who">— '+who.toUpperCase()+'</div></div>';});
+  const o3=fade(t,57,68,.8);
   if(o3>0)h+='<div class="l" style="top:640px;opacity:'+o3+'"><div class="big">Merci d\\'avoir prié <em>avec nous</em>.</div><div class="en">Thank you for praying with us.</div></div>'
-    +'<div class="l" style="top:1060px;opacity:'+fade(t,51.4,61,.8)+'"><div class="q" style="font-family:Instrument Serif;font-style:italic;font-size:50px;line-height:1.25;color:#d6d3ce">« L\\'Éternel a fait pour nous de grandes choses ; nous sommes dans la joie. »</div><div class="ref" style="margin-top:34px">PSAUME 126:3</div></div>'
-    +'<div class="l" style="top:1420px;opacity:'+fade(t,54,61,.8)+'"><div class="lab" style="color:#0ea5d9">On continue en 2027</div></div>';
+    +'<div class="l" style="top:1060px;opacity:'+fade(t,58.8,68,.8)+'"><div class="q" style="font-family:Instrument Serif;font-style:italic;font-size:50px;line-height:1.25;color:#d6d3ce">« L\\'Éternel a fait pour nous de grandes choses ; nous sommes dans la joie. »</div><div class="ref" style="margin-top:34px">PSAUME 126:3</div></div>'
+    +'<div class="l" style="top:1420px;opacity:'+fade(t,61.4,68,.8)+'"><div class="lab" style="color:#0ea5d9">On continue en 2027</div></div>';
   document.getElementById('txt').innerHTML=h;
 }
 </script></body></html>`;
