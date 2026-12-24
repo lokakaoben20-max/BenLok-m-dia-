@@ -1,6 +1,6 @@
 // « Toutes vos prières de 2026 » — Holyforchrist, 31 déc. 1080x1920, 30 fps.
 const { chromium } = require('playwright'); const fs = require('fs');
-const OUT = process.argv[2] || 'frames'; const FPS = 30, DUR = 121;
+const OUT = process.argv[2] || 'frames'; const FPS = 30, DUR = 139;
 const dot = 'data:image/png;base64,' + fs.readFileSync('/mnt/project-files/page-chretienne/identite/bulle-bleue.png').toString('base64');
 
 // Example content (to replace with real comments from Ben's screenshots)
@@ -11,6 +11,9 @@ const TEMOIGNAGES = [
   ["En janvier, on soupçonnait un cancer. Le jour des résultats, tout était négatif. J'ai pleuré de joie au laboratoire.", "Claudine"],
   ["On a beaucoup galéré financièrement à cause de mon traitement, mais Dieu a pourvu.", "Ravaka"],
   ["Merci Seigneur pour le travail que Tu me donnes.", "Guy-Noël"],
+  ["Je suis très content de voir mes frères et sœurs heureux malgré la séparation de mes parents.", "Anonyme"],
+  ["J'ai perdu quelqu'un que j'aimais beaucoup cette année, mais cela ne m'a pas brisé.", "Anonyme"],
+  ["J'ai obtenu ma licence après plusieurs années d'études, avec le salaire insignifiant de mon père.", "Anonyme"],
   ["Ce n'est pas une prière, c'est une reconnaissance à Dieu pour ce qu'Il a accompli pour moi et ma famille.", "Élisée"],
 ];
 
@@ -65,32 +68,33 @@ function frame(t){
   if(o2>0)h+='<div class="l" style="top:820px;opacity:'+o2+'"><div class="big">Et Dieu a <em>répondu</em>.</div><div class="en">And God answered.</div></div>';
   TEM.forEach(([q,who],i)=>{const a=32.6+i*6,o=fade(t,a,a+6,.6);if(o>0)
     h+='<div class="l" style="top:420px;opacity:'+o+'"><div class="lab">Vos témoignages</div></div><div class="card" style="opacity:'+o+';transform:translateY('+((1-ease((t-a)/.6))*30)+'px)"><div class="q">« '+q+' »</div><div class="who">— '+who.toUpperCase()+'</div></div>';});
+  const T=t-18;
   const B=(top,o,fr,en,fs)=>'<div class="l" style="top:'+top+'px;opacity:'+o+'"><div class="big" style="font-size:'+(fs||80)+'px">'+fr+'</div>'+(en?'<div class="en">'+en+'</div>':'')+'</div>';
   const V=(top,o,q,ref)=>'<div class="l" style="top:'+top+'px;opacity:'+o+'"><div style="font-family:Instrument Serif;font-style:italic;font-size:52px;line-height:1.25;color:#d6d3ce">« '+q+' »</div><div class="ref" style="margin-top:34px">'+ref+'</div></div>';
   // réconfort
-  const oC=fade(t,57,78.2,.8);
+  const oC=fade(T,57,78.2,.8);
   if(oC>0)h+='<div class="l" style="top:420px;opacity:'+oC+'"><div class="lab">Si 2026 a été difficile</div></div>';
   const CF=[["Si tu as pleuré cette année,<br>Il a recueilli <em>chaque larme</em>.","If you cried this year, He gathered every tear."],
     ["Si ta prière attend encore,<br>Il ne t\'a pas <em>oublié</em>.","If your prayer is still waiting, He has not forgotten you."],
     ["Ce que tu n\'as pas compris,<br>Il le tient <em>dans Sa main</em>.","What you did not understand, He holds in His hand."],
     ["Tu as tenu.<br>Parce que <em>Lui</em> te portait.","You held on. Because He was carrying you."]];
-  CF.forEach(([fr,en],i)=>{const a=57.2+i*5.2,o=fade(t,a,a+5,.7);if(o>0)h+=B(760,o,fr,en,76);});
-  const oI=fade(t,78.2,84.2,.8);
+  CF.forEach(([fr,en],i)=>{const a=57.2+i*5.2,o=fade(T,a,a+5,.7);if(o>0)h+=B(760,o,fr,en,76);});
+  const oI=fade(T,78.2,84.2,.8);
   if(oI>0)h+=V(700,oI,"Ne crains rien, car je suis avec toi ; ne promène pas des regards inquiets, car je suis ton Dieu.","ÉSAÏE 41:10");
   // merci
-  const o3=fade(t,84.6,92.2,.8);
-  if(o3>0)h+=B(640,o3,"Merci d\'avoir prié <em>avec nous</em>.","Thank you for praying with us.",92)+V(1060,fade(t,86.2,92.2,.8),"L\'Éternel a fait pour nous de grandes choses ; nous sommes dans la joie.","PSAUME 126:3");
+  const o3=fade(T,84.6,92.2,.8);
+  if(o3>0)h+=B(640,o3,"Merci d\'avoir prié <em>avec nous</em>.","Thank you for praying with us.",92)+V(1060,fade(T,86.2,92.2,.8),"L\'Éternel a fait pour nous de grandes choses ; nous sommes dans la joie.","PSAUME 126:3");
   // vœux 2027
-  const oW=fade(t,92.6,102.8,.8);
+  const oW=fade(T,92.6,102.8,.8);
   if(oW>0){h+='<div class="l" style="top:380px;opacity:'+oW+'"><div class="lab" style="color:#0ea5d9">Pour 2027, on prie pour toi</div><div class="en" style="margin-top:18px">For 2027, we pray for you</div></div>';
     const W=["Paix.","Guérison.","Portes ouvertes.","Joie.","Une foi <em>plus forte</em>."];
-    W.forEach((w,i)=>{const o=oW*ease((t-93.6-i*1.2)/.6);h+='<div class="l" style="top:'+(620+i*150)+'px;opacity:'+o+';transform:translateY('+((1-o)*20)+'px)"><div class="big" style="font-size:96px">'+w+'</div></div>';});}
-  const oN=fade(t,103.2,109.6,.8);
+    W.forEach((w,i)=>{const o=oW*ease((T-93.6-i*1.2)/.6);h+='<div class="l" style="top:'+(620+i*150)+'px;opacity:'+o+';transform:translateY('+((1-o)*20)+'px)"><div class="big" style="font-size:96px">'+w+'</div></div>';});}
+  const oN=fade(T,103.2,109.6,.8);
   if(oN>0)h+=V(700,oN,"Que l\'Éternel te bénisse, et qu\'il te garde ! Que l\'Éternel fasse luire sa face sur toi, et qu\'il t\'accorde sa grâce !","NOMBRES 6:24-25");
-  const oF=fade(t,110,114.6,.8);
+  const oF=fade(T,110,114.6,.8);
   if(oF>0)h+=B(760,oF,"2026 se termine.<br>Sa fidélité, <em>elle, continue</em>.","2026 is ending. His faithfulness goes on.",80);
-  const oE=fade(t,115,130,.8);
-  if(oE>0)h+=B(700,oE,"Bonne année <em>2027</em>.","Happy New Year 2027.",104)+'<div class="l" style="top:1080px;opacity:'+fade(t,116.4,130,.8)+'"><div class="lab">On continue à prier ensemble</div></div>';
+  const oE=fade(T,115,130,.8);
+  if(oE>0)h+=B(700,oE,"Bonne année <em>2027</em>.","Happy New Year 2027.",104)+'<div class="l" style="top:1080px;opacity:'+fade(T,116.4,130,.8)+'"><div class="lab">On continue à prier ensemble</div></div>';
   document.getElementById('txt').innerHTML=h;
 }
 </script></body></html>`;
