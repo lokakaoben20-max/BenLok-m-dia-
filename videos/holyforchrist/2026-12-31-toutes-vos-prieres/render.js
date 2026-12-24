@@ -1,6 +1,6 @@
 // « Toutes vos prières de 2026 » — Holyforchrist, 31 déc. 1080x1920, 30 fps.
 const { chromium } = require('playwright'); const fs = require('fs');
-const OUT = process.argv[2] || 'frames'; const FPS = 30, DUR = 139;
+const OUT = process.argv[2] || 'frames'; const FPS = 30, DUR = 147;
 const dot = 'data:image/png;base64,' + fs.readFileSync('/mnt/project-files/page-chretienne/identite/bulle-bleue.png').toString('base64');
 
 // Example content (to replace with real comments from Ben's screenshots)
@@ -53,7 +53,9 @@ const wall=document.getElementById('wall');
 wall.innerHTML=NOTES.map((w,k)=>'<div class="note" id="n'+k+'" style="left:'+P[k].x+'px;top:'+P[k].y+'px"><div class="pin"></div><div class="w">'+w+'</div><div class="ln" style="top:130px"></div><div class="ln" style="top:156px;right:90px"></div></div>').join('');
 const cl=(x)=>Math.max(0,Math.min(1,x)), ease=(x)=>{x=cl(x);return x*x*(3-2*x)};
 const fade=(t,a,b,d=.6)=>ease((t-a)/d)*(1-ease((t-b+d)/d));
-function frame(t){
+const WR=[0,75,82.7,98.5,108.1,126.7,135.7,146.8],WD=[0,75,80.4,96.2,102.6,121.2,128,139.1];
+function warp(t){for(let i=1;i<WR.length;i++)if(t<=WR[i])return WD[i-1]+(t-WR[i-1])*(WD[i]-WD[i-1])/(WR[i]-WR[i-1]);return t-WR[WR.length-1]+WD[WD.length-1];}
+function frame(t){t=warp(t);
   // notes pin in between 7s and 27s
   NOTES.forEach((w,k)=>{const t0=7+k*1.05,p=ease((t-t0)/.45);const el=document.getElementById('n'+k);
     el.style.opacity=p;el.style.transform='translateY('+((1-p)*-60)+'px) rotate('+P[k].rot+'deg)';});
