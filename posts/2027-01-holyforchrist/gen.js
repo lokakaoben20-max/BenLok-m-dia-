@@ -20,12 +20,15 @@ n+=`<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${o}"><rect widt
 return `<svg style="position:absolute;left:0;top:0" width="${W}" height="${H}"><defs><radialGradient id="v" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#141414" stop-opacity=".97"/><stop offset=".55" stop-color="#141414" stop-opacity=".75"/><stop offset="1" stop-color="#141414" stop-opacity=".2"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#141414"/>${n}<rect width="${W}" height="${H}" fill="url(#v)"/></svg>`;}
 
 const P = {
-jan01: () => page(`<div class="mid" style="padding:0 100px 60px">
-<div class="ref" style="letter-spacing:12px;color:#18cfec;font-size:28px">01 · 01 · 2027</div>
-<div style="margin-top:10px"><em style="font-size:190px;line-height:1">Janvier</em></div>
-<div style="margin-top:60px;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-3px;color:#d6d3ce">Premier jour de l'année.<br>Tu n'y entres pas seul.<br>Il y est déjà.</div>
-<div style="margin-top:56px;font-weight:400;font-size:34px;line-height:1.4;color:#a09d98">« Elles se renouvellent chaque matin.<br>Oh ! que ta fidélité est grande ! »</div>
-<div class="ref" style="margin-top:30px;font-size:24px">LAMENTATIONS 3 : 23</div></div>`),
+jan01: () => page(`<div class="mid" style="font-family:'Grandstander';font-weight:500;font-size:38px;line-height:1.36;color:#d6d3ce;gap:28px;padding:0 96px 70px">
+<div class="ref" style="font-family:'JetBrains Mono';letter-spacing:12px;color:#18cfec;font-size:26px;margin-bottom:6px">01 · 01 · 2027</div>
+<div><span style="color:#e3a51c">Seigneur</span>,</div>
+<div>Ce matin, une nouvelle année commence. Avant tout le reste, je veux Te dire merci.</div>
+<div>Je ne sais pas ce que 2027 me réserve. Mais je sais que Tu y es déjà.</div>
+<div>Donne-moi la paix dans les jours calmes, et la force dans les jours difficiles.</div>
+<div>Garde ceux que j'aime, et tous ceux qui commencent cette année le cœur lourd.</div>
+<div>Cette année, apprends-moi à marcher avec Toi, pas seulement quand j'ai besoin de Toi.</div>
+<div><span style="color:#e3a51c">Amen</span>. 🙏🏾</div></div>`),
 };
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
  const only = process.argv[2] ? process.argv[2].split(',') : Object.keys(P);
