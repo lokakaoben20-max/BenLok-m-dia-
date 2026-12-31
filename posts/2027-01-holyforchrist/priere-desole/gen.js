@@ -17,7 +17,7 @@ const groups = [[0,3],[3,6],[6,10],[10,11],[11,14],[14,18],[18,20],[20,23],[23,2
 const TOT = groups.length + 1;
 const P = {
   fb: () => box([L[2], L[9], L[23], L[24]]),
-  c01: () => page(`<div class="num">1 / ${TOT}</div><div class="box" style="font-size:112px;line-height:1.1;white-space:nowrap">Jésus, désolé.</div>`),
+  c01: () => page(`<div class="num">1 / ${TOT}</div><div class="box" style="font-size:112px;line-height:1.1;white-space:nowrap">Je suis désolé.</div>`),
 };
 groups.forEach(([a, b], i) => P['c' + String(i + 2).padStart(2, '0')] = () => box(L.slice(a, b), i + 2, TOT));
 (async () => { const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1080, height: 1350 } });
